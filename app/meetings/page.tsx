@@ -1,8 +1,15 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { connection } from 'next/server';
 import MeetingCard from '../../components/MeetingCard';
 import { getMeetings, getMeetingsTotalPages } from '../../lib/meetings-db';
+
+export const metadata: Metadata = {
+  title: 'Sacrament Meetings',
+  description:
+    'View, create, and manage upcoming sacrament meeting agendas for the Paris Ward.',
+};
 
 async function MeetingsList({
   searchParams,
